@@ -29,10 +29,16 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: 0.2s;
+    }
+    .top-nav a:hover {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
     }
     .dashboard {
       flex: 1;
@@ -119,11 +125,9 @@
 </head>
 <body>
   <nav class="top-nav">
+    <a href="/index.html">Home</a>
     <a href="/projects.html">Games</a>
-    <a href="#search-input" onclick="document.getElementById('search-input').focus(); return false;">Browser</a>
     <a href="https://duckduckgo.com" target="_blank">AI</a>
-    <a href="/bookmarklets.html">Bookmarklets</a>
-    <a href="/settings.html">Settings</a>
   </nav>
   <main class="dashboard">
     <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
