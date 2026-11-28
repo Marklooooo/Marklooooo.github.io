@@ -1,33 +1,19 @@
 <!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
+<html lang="en">
   <head>
-    <script src="https://googleapis.com"></script>
-    <script src="https://jsdelivr.net"></script>
-    <script type="text/javascript" src="https://cloudflare.com"></script>
-    <link rel="stylesheet" href="https://jsdelivr.net" />
-    <script type="module" src="https://jsdelivr.net"></script>
-
-    <script src="/js/all.js"></script>
-    <script src="/js/games.js"></script>
-    <script src="/js/search.js"></script>
-    <script src="/js/main.js"></script>
-    <script src="/js/cookie.js"></script>
-
-    <link rel="stylesheet" href="/style.css" />
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Games | MarkLeo</title>
     <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-
     <style>
       * { box-sizing: border-box; }
 
       body {
-        background-color: #020817 !important;
+        background-color: #020817;
         background-image:
           radial-gradient(circle at 50% 12%, rgba(29, 78, 216, 0.45) 0%, rgba(14, 165, 233, 0.22) 38%, rgba(2, 6, 23, 0.92) 72%, #000000 100%),
-          url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2338bdf8' stroke-opacity='0.26' stroke-width='1.4'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%237dd3fc' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E") !important;
-        background-attachment: fixed !important;
+          url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2338bdf8' stroke-opacity='0.26' stroke-width='1.4'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%237dd3fc' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");
+        background-attachment: fixed;
         min-height: 100vh;
         margin: 0;
         color: #ffffff;
@@ -41,12 +27,10 @@
         gap: 10px;
         padding: 18px 24px;
         flex-wrap: wrap;
-        background: transparent !important;
-        border: none !important;
       }
 
       .top-nav a {
-        color: #e0f2fe !important;
+        color: #e0f2fe;
         text-decoration: none;
         font-size: 14px;
         font-weight: 600;
@@ -55,21 +39,24 @@
         background: rgba(15, 23, 42, 0.65);
         border: 1px solid rgba(56, 189, 248, 0.4);
         backdrop-filter: blur(12px);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         transition: all 0.25s ease;
       }
 
       .top-nav a:hover {
-        color: #ffffff !important;
+        color: #ffffff;
         background: rgba(14, 165, 233, 0.28);
         border-color: #7dd3fc;
         box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
-        transform: translateY(-2px);
       }
 
-      /* Realistic Neon Tube Heading */
-      .page-title {
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px 60px;
         text-align: center;
+      }
+
+      .page-title {
         font-size: clamp(2.6rem, 6vw, 4rem);
         font-weight: 800;
         letter-spacing: 3px;
@@ -79,48 +66,92 @@
           0 0 5px #ffffff,
           0 0 14px #7dd3fc,
           0 0 28px #38bdf8,
-          0 0 52px #0ea5e9,
-          0 0 85px #0284c7;
+          0 0 52px #0ea5e9;
       }
 
-      /* Frosted Glass Search Input */
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
       #gamesearch {
-        background: rgba(8, 15, 32, 0.85) !important;
-        border: 1px solid rgba(56, 189, 248, 0.48) !important;
-        border-radius: 16px !important;
-        color: #ffffff !important;
-        padding: 12px 18px !important;
+        width: 100%;
+        max-width: 560px;
+        background: rgba(8, 15, 32, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.48);
+        border-radius: 16px;
+        color: #ffffff;
+        font-size: 16px;
+        padding: 13px 18px;
         backdrop-filter: blur(12px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      }
-
-      #gamesearch:focus {
-        border-color: #7dd3fc !important;
-        box-shadow: 0 0 22px rgba(56, 189, 248, 0.5) !important;
         outline: none;
       }
 
-      /* Neon Glass Action Buttons */
-      main button {
-        background: rgba(15, 23, 42, 0.78) !important;
-        border: 1px solid rgba(56, 189, 248, 0.45) !important;
-        color: #e0f2fe !important;
-        border-radius: 14px !important;
+      #gamesearch:focus {
+        border-color: #7dd3fc;
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.5);
+      }
+
+      .random-btn {
+        background: linear-gradient(135deg, #38bdf8, #0284c7);
+        border: none;
+        color: #ffffff;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      }
+
+      /* Game Cards Grid */
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+      }
+
+      .game-card {
+        background: rgba(8, 15, 32, 0.8);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 18px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         backdrop-filter: blur(10px);
-        transition: all 0.2s ease !important;
       }
 
-      main button:hover {
-        background: rgba(14, 165, 233, 0.28) !important;
-        border-color: #7dd3fc !important;
-        color: #ffffff !important;
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.6) !important;
+      .game-card:hover {
+        transform: translateY(-4px);
+        border-color: #7dd3fc;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
       }
 
-      h2 {
-        color: #7dd3fc;
-        text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-        letter-spacing: 1px;
+      .game-card img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background: #0f172a;
+      }
+
+      .game-card p {
+        margin: 12px 10px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      #status-msg {
+        color: #94a3b8;
+        font-size: 16px;
+        margin-top: 30px;
       }
     </style>
   </head>
@@ -133,26 +164,65 @@
 
     <main>
       <h1 class="page-title">Games</h1>
-      <input class="hiddenUpload" type="file" accept=".save" hidden />
-      <input type="text" id="gamesearch" placeholder="Type here to search.." />
-      
-      <div class="samerow">
-        <button onclick="downloadMainSave()">Download Save</button>
-        <button id="upload" onclick="uploadMainSave()">Upload Save</button>
-      </div>
-      <div class="samerow">
-        <button id="random" onclick="selectRandomGame()">Play a random game!</button>
-        <button id="recommend" onclick="recommendedGames()">Recommended games!</button>
+
+      <div class="controls">
+        <input type="text" id="gamesearch" placeholder="Search games..." oninput="filterGames()" />
+        <button class="random-btn" onclick="playRandom()">Play a Random Game</button>
       </div>
 
-      <h2>Pinned Games</h2>
-      <p id="pinnedmessage">Pin some games for things to show up here!</p>
-      <div id="pinned"></div>
-
-      <h2>All Games</h2>
-      <div id="games">
-        <p id="message">Games loading..</p>
-      </div>
+      <p id="status-msg">Loading games...</p>
+      <div id="games-grid" class="games-grid"></div>
     </main>
+
+    <script>
+      let allGames = [];
+
+      fetch("/games.json")
+        .then((res) => {
+          if (!res.ok) throw new Error("Could not load games.json");
+          return res.json();
+        })
+        .then((data) => {
+          allGames = data;
+          document.getElementById("status-msg").style.display = "none";
+          renderGames(allGames);
+        })
+        .catch((err) => {
+          document.getElementById("status-msg").textContent = "Error loading games: " + err.message;
+        });
+
+      function renderGames(list) {
+        const grid = document.getElementById("games-grid");
+        grid.innerHTML = "";
+        if (!list.length) {
+          grid.innerHTML = "<p style='grid-column: 1/-1; color: #94a3b8;'>No games found.</p>";
+          return;
+        }
+        list.forEach((g) => {
+          const dir = g.directory || "";
+          const img = g.image ? `/${dir}/${g.image}` : "/favicon.ico";
+          const link = `/${dir}/index.html`;
+          const card = document.createElement("a");
+          card.className = "game-card";
+          card.href = link;
+          card.innerHTML = `
+            <img src="${img}" alt="${g.name}" loading="lazy" onerror="this.src='/favicon.ico'" />
+            <p>${g.name}</p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function filterGames() {
+        const q = document.getElementById("gamesearch").value.toLowerCase();
+        renderGames(allGames.filter((g) => (g.name || "").toLowerCase().includes(q)));
+      }
+
+      function playRandom() {
+        if (!allGames.length) return;
+        const pick = allGames[Math.floor(Math.random() * allGames.length)];
+        window.location.href = `/${pick.directory}/index.html`;
+      }
+    </script>
   </body>
 </html>
