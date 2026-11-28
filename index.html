@@ -1,39 +1,222 @@
-l    <script>
-      // Handle Web Search or Direct URL
-      function handleSearch(event) {
-        event.preventDefault();
-        const query = document.getElementById("search-input").value.trim();
-        if (!query) return;
-
-        if (query.includes(".") && !query.includes(" ")) {
-          const url = query.startsWith("http") ? query : "https://" + query;
-          window.open(url, "_blank");
-        } else {
-          window.open("https://duckduckgo.com" + encodeURIComponent(query), "_blank");
-        }
+<!DOCTYPE html>
+<html class="sl-theme-dark" lang="en">
+  <head>
+    <script src="https://googleapis.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+    <script type="module" src="https://jsdelivr.net"></script>
+    <script src="/js/all.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/themes.js"></script>
+    <title>MarkLeo</title>
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        background: linear-gradient(to bottom, #0a1938 0%, #030712 55%, #000000 100%) !important;
+        background-attachment: fixed;
+        min-height: 100vh;
+        margin: 0;
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
       }
-
-      // Live Clock & Date
+      .top-nav {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 16px 24px;
+        flex-wrap: wrap;
+      }
+      .top-nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(56, 189, 248, 0.18);
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .top-nav a:hover {
+        color: #fff;
+        background: rgba(56, 189, 248, 0.15);
+        border-color: #38bdf8;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      }
+      .dashboard {
+        flex: 1;
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 20px 20px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .brand-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .neon-title {
+        font-size: clamp(2.6rem, 6vw, 4rem);
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin: 0;
+        color: #38bdf8;
+        text-shadow: 0 0 8px rgba(56, 189, 248, 0.85), 0 0 22px rgba(14, 165, 233, 0.65), 0 0 42px rgba(2, 132, 199, 0.45);
+      }
+      .search-form { width: 100%; max-width: 640px; margin-bottom: 30px; }
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-radius: 16px;
+        padding: 10px 16px;
+        backdrop-filter: blur(10px);
+      }
+      .search-box:focus-within {
+        border-color: #38bdf8;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+      }
+      .search-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #f8fafc;
+        font-size: 16px;
+      }
+      .search-btn {
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .search-btn:hover { background: #38bdf8; color: #020617; }
+      .widgets-grid {
+        width: 100%;
+        max-width: 640px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .widget-card {
+        background: rgba(10, 15, 28, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 20px;
+        text-align: left;
+      }
+      .widget-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: #94a3b8;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .widget-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+      .clock-time { font-size: 2rem; font-weight: 700; margin: 0 0 4px; }
+      .clock-date { font-size: 14px; color: #94a3b8; margin: 0; }
+      .notes-area {
+        width: 100%;
+        height: 75px;
+        background: transparent;
+        border: none;
+        outline: none;
+        resize: none;
+        color: #e2e8f0;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      footer { display: flex; justify-content: center; gap: 20px; padding: 14px; font-size: 13px; }
+      footer a { color: #64748b; text-decoration: none; cursor: pointer; }
+      footer a:hover { color: #38bdf8; }
+    </style>
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="/projects.html">Games</a>
+      <a href="#search-input" onclick="document.getElementById('search-input').focus(); return false;">Browser</a>
+      <a href="https://duckduckgo.com" target="_blank">AI</a>
+      <a href="/bookmarklets.html">Bookmarklets</a>
+      <a href="/settings.html">Settings</a>
+      <a id="blank" href="#">Open Blank</a>
+    </nav>
+    <main class="dashboard">
+      <div class="brand-header">
+        <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+          <defs>
+            <filter id="blueGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <circle cx="40" cy="40" r="36" fill="#000" stroke="#1e293b" stroke-width="2" />
+          <rect x="25" y="25" width="30" height="30" rx="5" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="3.5" filter="url(#blueGlow)" />
+        </svg>
+        <h1 class="neon-title">MarkLeo</h1>
+      </div>
+      <form class="search-form" onsubmit="handleSearch(event)">
+        <div class="search-box">
+          <svg width="22" height="22" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="36" fill="#000" stroke="#334155" stroke-width="3" />
+            <rect x="25" y="25" width="30" height="30" rx="5" stroke="#38bdf8" stroke-width="5" />
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search the web or type a URL" autocomplete="off" />
+          <button type="submit" class="search-btn">Search</button>
+        </div>
+      </form>
+      <div class="widgets-grid">
+        <div class="widget-card">
+          <div class="widget-label"><span class="widget-dot"></span> Clock</div>
+          <p class="clock-time" id="clock-time">--:--</p>
+          <p class="clock-date" id="clock-date">Loading date...</p>
+        </div>
+        <div class="widget-card">
+          <div class="widget-label"><span class="widget-dot"></span> Notes</div>
+          <textarea id="quick-notes" class="notes-area" placeholder="Quick notes..." oninput="localStorage.setItem('markleo_notes', this.value)"></textarea>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a id="panicmode">Panic Mode</a>
+      <a href="/transfer.html">Transfer your data</a>
+    </footer>
+    <script>
+      function handleSearch(e) {
+        e.preventDefault();
+        const q = document.getElementById("search-input").value.trim();
+        if (!q) return;
+        window.open(q.includes(".") && !q.includes(" ") ? (q.startsWith("http") ? q : "https://" + q) : "https://duckduckgo.com" + encodeURIComponent(q), "_blank");
+      }
       function updateClock() {
         const now = new Date();
-        document.getElementById("clock-time").textContent = now.toLocaleTimeString([], {
-          hour: "numeric",
-          minute: "2-digit"
-        });
-        document.getElementById("clock-date").textContent = now.toLocaleDateString([], {
-          weekday: "long",
-          month: "long",
-          day: "numeric"
-        });
+        document.getElementById("clock-time").textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        document.getElementById("clock-date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
       }
       updateClock();
       setInterval(updateClock, 1000);
-
-      // Load saved notes
       const savedNotes = localStorage.getItem("markleo_notes");
-      if (savedNotes) {
-        document.getElementById("quick-notes").value = savedNotes;
-      }
+      if (savedNotes) document.getElementById("quick-notes").value = savedNotes;
     </script>
   </body>
 </html>
