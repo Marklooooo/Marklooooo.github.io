@@ -1,59 +1,39 @@
-<!DOCTYPE html>
-<html class="sl-theme-dark" lang="en">
-  <head>
-    <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+l    <script>
+      // Handle Web Search or Direct URL
+      function handleSearch(event) {
+        event.preventDefault();
+        const query = document.getElementById("search-input").value.trim();
+        if (!query) return;
 
-    <!-- initialize my stuff -->
-    <script src="/js/all.js"></script>
-    <script src="/js/main.js"></script>
-    <script src="/js/themes.js"></script>
-    <link rel="stylesheet" href="/themes.css" />
-    <link rel="stylesheet" href="/style.css" />
+        if (query.includes(".") && !query.includes(" ")) {
+          const url = query.startsWith("http") ? query : "https://" + query;
+          window.open(url, "_blank");
+        } else {
+          window.open("https://duckduckgo.com" + encodeURIComponent(query), "_blank");
+        }
+      }
 
-    <!-- seo + other things -->
-    <title>JOKO</title>
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-  </head>
+      // Live Clock & Date
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("clock-time").textContent = now.toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+        document.getElementById("clock-date").textContent = now.toLocaleDateString([], {
+          weekday: "long",
+          month: "long",
+          day: "numeric"
+        });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
 
-  <body id="noscroll" style="background: linear-gradient(to top, #051329, #1e40af);">
-    <header>
-      <a href="/index.html">Home</a>
-      <a href="/projects.html">Games</a>
-      <a href="/settings.html">Settings</a>
-      <a id="blank" href="#">Open Blank</a>
-    </header>
-
-    <main id="main" class="noscroll" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh;">
-      <!-- JOKO Logo in Acronea Style -->
-      <h1 aria-label="JOKO" style="margin: 0 0 30px 0;">
-        <svg width="280" height="54" viewBox="0 0 260 50" fill="none" xmlns="http://w3.org">
-          <!-- J -->
-          <path d="M 42 8 V 33 Q 42 42 32 42 H 12 Q 4 42 4 33 V 28" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"/>
-          <!-- O -->
-          <rect x="65" y="8" width="44" height="34" rx="10" stroke="#ffffff" stroke-width="5.5"/>
-          <!-- K -->
-          <path d="M 132 8 V 42 M 176 8 L 146 25 L 176 42" stroke="#ffffff" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"/>
-          <!-- O -->
-          <rect x="198" y="8" width="44" height="34" rx="10" stroke="#ffffff" stroke-width="5.5"/>
-        </svg>
-      </h1>
-
-      <!-- Play Button -->
-      <a href="/projects.html" style="text-decoration: none;">
-        <button style="cursor: pointer; background-color: #000000; border: none; color: white; padding: 16px 36px; font-size: 18px; border-radius: 25px; font-weight: bold;">
-          Start Playing!
-        </button>
-      </a>
-    </main>
-
-    <footer class="noscroll">
-      <a id="panicmode">Panic Mode</a>
-      <a href="/transfer.html">Transfer your data</a>
-    </footer>
+      // Load saved notes
+      const savedNotes = localStorage.getItem("markleo_notes");
+      if (savedNotes) {
+        document.getElementById("quick-notes").value = savedNotes;
+      }
+    </script>
   </body>
 </html>
