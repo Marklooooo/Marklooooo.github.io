@@ -7,8 +7,12 @@
   <link rel="icon" href="/favicon.ico" />
   <style>
     * { box-sizing: border-box; }
+
     body {
-      background: linear-gradient(to bottom, #0a1938 0%, #030712 55%, #000000 100%);
+      background-color: #020817;
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(29, 78, 216, 0.45) 0%, rgba(14, 165, 233, 0.22) 38%, rgba(2, 6, 23, 0.92) 72%, #000000 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2338bdf8' stroke-opacity='0.26' stroke-width='1.4'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%237dd3fc' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");
       background-attachment: fixed;
       min-height: 100vh;
       margin: 0;
@@ -17,76 +21,130 @@
       display: flex;
       flex-direction: column;
     }
+
+    /* Top-right glass navigation */
     .top-nav {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      padding: 16px 20px;
+      padding: 18px 24px;
       flex-wrap: wrap;
     }
+
     .top-nav a {
-      color: #cbd5e1;
+      color: #e0f2fe;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 500;
-      padding: 8px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      transition: 0.2s;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
     }
+
     .top-nav a:hover {
-      color: #fff;
-      background: rgba(56, 189, 248, 0.15);
-      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(14, 165, 233, 0.28);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+      transform: translateY(-2px);
     }
+
+    /* Centered Dashboard */
     .dashboard {
       flex: 1;
       width: 100%;
       max-width: 760px;
       margin: 0 auto;
-      padding: 20px 20px 60px;
+      padding: 16px 20px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .neon-title {
-      font-size: clamp(2.6rem, 6vw, 4rem);
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin: 14px 0 28px;
-      color: #38bdf8;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 28px rgba(14, 165, 233, 0.6);
+
+    /* Double-Square Logo Container */
+    .logo-wrap {
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8));
+      margin-bottom: 10px;
     }
-    .search-form { width: 100%; max-width: 620px; margin-bottom: 28px; }
+
+    /* Realistic Neon Light Tube Title */
+    .neon-title {
+      font-size: clamp(2.9rem, 7vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin: 6px 0 30px;
+      color: #ffffff;
+      text-shadow:
+        0 0 5px #ffffff,
+        0 0 14px #7dd3fc,
+        0 0 28px #38bdf8,
+        0 0 52px #0ea5e9,
+        0 0 85px #0284c7;
+    }
+
+    /* Sleek Search Bar */
+    .search-form {
+      width: 100%;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
     .search-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 10px 14px;
+      gap: 12px;
+      background: rgba(8, 15, 32, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 18px;
+      padding: 10px 14px 10px 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(56, 189, 248, 0.1);
+      transition: all 0.25s ease;
     }
+
+    .search-box:focus-within {
+      border-color: #7dd3fc;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.55), inset 0 0 16px rgba(56, 189, 248, 0.18);
+    }
+
     .search-input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: #f8fafc;
       font-size: 16px;
     }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
     .search-btn {
-      background: #0284c7;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 8px 16px;
+      border-radius: 12px;
+      padding: 10px 20px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+      transition: all 0.2s ease;
     }
+
+    .search-btn:hover {
+      background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.9);
+      transform: scale(1.03);
+    }
+
+    /* Frosted Glass Widget Cards */
     .widgets-grid {
       width: 100%;
       max-width: 620px;
@@ -94,25 +152,58 @@
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
+
     .widget-card {
-      background: rgba(10, 15, 28, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 20px;
+      background: rgba(8, 15, 32, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
+
+    .widget-card:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      transform: translateY(-2px);
+    }
+
     .widget-label {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
-      color: #94a3b8;
+      letter-spacing: 1.4px;
+      color: #7dd3fc;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .clock-time { font-size: 2rem; font-weight: 700; margin: 0 0 4px; }
-    .clock-date { font-size: 14px; color: #94a3b8; margin: 0; }
+
+    .widget-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .clock-time {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #f8fafc;
+    }
+
+    .clock-date {
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
     .notes-area {
       width: 100%;
-      height: 70px;
+      height: 72px;
       background: transparent;
       border: none;
       outline: none;
@@ -120,6 +211,11 @@
       color: #e2e8f0;
       font-family: inherit;
       font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .notes-area::placeholder {
+      color: #64748b;
     }
   </style>
 </head>
@@ -129,30 +225,41 @@
     <a href="/projects.html">Games</a>
     <a href="https://duckduckgo.com" target="_blank">AI</a>
   </nav>
+
   <main class="dashboard">
-    <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
-      <circle cx="40" cy="40" r="36" fill="#000000" stroke="#1e293b" stroke-width="2" />
-      <rect x="25" y="25" width="30" height="30" rx="5" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="3.5" />
-    </svg>
+    <!-- Black Circle with Two Glowing Nested Squares Inside -->
+    <div class="logo-wrap">
+      <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://w3.org">
+        <circle cx="44" cy="44" r="40" fill="#000000" stroke="#1e293b" stroke-width="2.5" />
+        <!-- Outer Neon Square -->
+        <rect x="22" y="22" width="44" height="44" rx="7" fill="rgba(14, 165, 233, 0.12)" stroke="#38bdf8" stroke-width="3" />
+        <!-- Inner Bright Neon Square -->
+        <rect x="33" y="33" width="22" height="22" rx="4" fill="rgba(125, 211, 252, 0.25)" stroke="#ffffff" stroke-width="2.5" />
+      </svg>
+    </div>
+
     <h1 class="neon-title">MarkLeo</h1>
+
     <form class="search-form" onsubmit="handleSearch(event)">
       <div class="search-box">
-        <input type="text" id="search-input" class="search-input" placeholder="Search the web or type a URL" autocomplete="off" />
+        <input type="text" id="search-input" class="search-input" placeholder="Search the web or type a URL..." autocomplete="off" />
         <button type="submit" class="search-btn">Search</button>
       </div>
     </form>
+
     <div class="widgets-grid">
       <div class="widget-card">
-        <div class="widget-label">Clock</div>
+        <div class="widget-label"><span class="widget-dot"></span> Clock</div>
         <p class="clock-time" id="clock-time">--:--</p>
         <p class="clock-date" id="clock-date">Loading...</p>
       </div>
       <div class="widget-card">
-        <div class="widget-label">Notes</div>
+        <div class="widget-label"><span class="widget-dot"></span> Notes</div>
         <textarea id="quick-notes" class="notes-area" placeholder="Quick notes..." oninput="localStorage.setItem('markleo_notes', this.value)"></textarea>
       </div>
     </div>
   </main>
+
   <script>
     function handleSearch(e) {
       e.preventDefault();
