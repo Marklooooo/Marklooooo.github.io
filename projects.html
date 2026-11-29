@@ -93,6 +93,11 @@
         color: #f8fafc;
         display: flex;
         flex-direction: column;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .game-card:hover {
+        transform: translateY(-4px);
+        border-color: #7dd3fc;
       }
       .game-card img {
         width: 100%;
@@ -124,6 +129,23 @@
     </main>
     <script>
       let allGames = [];
+
+      function getGameUrl(g) {
+        const dir = (g.directory || "").trim();
+        if (dir.startsWith("http://") || dir.startsWith("https://")) return dir;
+        if (dir.endsWith(".html")) return dir;
+        return `${dir}/index.html`;
+      }
+
+      function getGameImg(g) {
+        const dir = (g.directory || "").trim();
+        const img = (g.image || "").trim();
+        if (!img) return "favicon.ico";
+        if (img.startsWith("http://") || img.startsWith("https://")) return img;
+        if (dir.startsWith("http://") || dir.startsWith("https://")) return img;
+        return `${dir}/${img}`;
+      }
+
       fetch("games.json")
         .then((res) => {
           if (!res.ok) throw new Error("Could not find games.json");
@@ -142,12 +164,10 @@
         const grid = document.getElementById("games-grid");
         grid.innerHTML = "";
         list.forEach((g) => {
-          const dir = g.directory || "";
-          const img = g.image ? `${dir}/${g.image}` : "favicon.ico";
           const card = document.createElement("a");
           card.className = "game-card";
-          card.href = `${dir}/index.html`;
-          card.innerHTML = `<img src="${img}" alt="${g.name}" loading="lazy" onerror="this.src='favicon.ico'" /><p>${g.name}</p>`;
+          card.href = getGameUrl(g);
+          card.innerHTML = `<img src="${getGameImg(g)}" alt="${g.name}" loading="lazy" onerror="this.src='favicon.ico'" /><p>${g.name}</p>`;
           grid.appendChild(card);
         });
       }
@@ -160,7 +180,7 @@
       function playRandom() {
         if (!allGames.length) return;
         const pick = allGames[Math.floor(Math.random() * allGames.length)];
-        window.location.href = `${pick.directory}/index.html`;
+        window.location.href = getGameUrl(pick);
       }
     </script>
   </body>
