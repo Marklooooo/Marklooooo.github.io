@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkLeo - AI</title>
+  <script src="https://puter.com"></script>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: white; max-width: 700px; margin: 40px auto; padding: 20px; }
+    #chat { background: #1e1e1e; padding: 15px; border-radius: 8px; min-height: 300px; margin-bottom: 15px; white-space: pre-wrap; }
+    .input-row { display: flex; gap: 10px; }
+    input { flex: 1; padding: 10px; border-radius: 5px; border: none; background: #2c2c2c; color: white; }
+    button { padding: 10px 20px; border-radius: 5px; border: none; background: #4caf50; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a href="index.html" style="color: #aaa;">← Back Home</a>
+  <h1>MarkLeo AI</h1>
+  <div id="chat">Ask me anything!</div>
+  <div class="input-row">
+    <input type="text" id="prompt" placeholder="Type your message..." onkeydown="if(event.key==='Enter') send()">
+    <button onclick="send()">Send</button>
+  </div>
+
+  <script>
+    async function send() {
+      const input = document.getElementById("prompt");
+      const chat = document.getElementById("chat");
+      const text = input.value.trim();
+      if (!text) return;
+
+      chat.innerText += "\n\nYou: " + text + "\nAI: Thinking...";
+      input.value = "";
+
+      try {
+        const reply = await puter.ai.chat(text);
+        chat.innerText = chat.innerText.replace("AI: Thinking...", "AI: " + reply);
+      } catch (err) {
+        chat.innerText = chat.innerText.replace("AI: Thinking...", "Error: " + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
